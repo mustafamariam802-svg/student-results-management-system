@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage | إدارة نتائج الطلاب</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                    <h4>EduManage</h4>
+                    <span>نظام إدارة النتائج</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">القائمة الرئيسية</div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    لوحة التحكم
+                </a>
+
+                <a href="#addStudent" class="nav-link">
+                    <i class="bi bi-person-plus-fill"></i>
+                    إضافة طالب
+                </a>
+
+                <a href="#studentsSection" class="nav-link">
+                    <i class="bi bi-people-fill"></i>
+                    قائمة الطلاب
+                </a>
+
+                <a href="#committeeSection" class="nav-link">
+                    <i class="bi bi-award-fill"></i>
+                    لجنة الرأفة
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-decoration">
+                    <i class="bi bi-stars"></i>
+                    <p>نحو نتائج أفضل ومستقبل مشرق</p>
+                </div>
+                <div class="sidebar-footer">
+                    <i class="bi bi-shield-check"></i>
+                    نظام إدارة أكاديمي
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <span class="welcome-small">مرحباً بك في</span>
+                    <h2>لوحة إدارة النتائج</h2>
+                    <p>تابعي أداء الطلاب ونتائجهم من مكان واحد</p>
+                </div>
+
+                <div class="topbar-badge">
+                    <span class="status-dot"></span>
+                    النظام يعمل
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card purple-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>إجمالي الطلاب</span>
+                        <h3 id="totalStudents">0</h3>
+                        <small>عدد الطلاب المسجلين</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card green-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>الطلاب الناجحون</span>
+                        <h3 id="successfulStudents">0</h3>
+                        <small>بمتوسط 50 فأكثر</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card orange-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-person-x-fill"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>الطلاب الراسبون</span>
+                        <h3 id="failedStudents">0</h3>
+                        <small>أقل من 50</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+            </section>
+
+            <!-- General Overview -->
+            <section class="overview-grid">
+
+                <div class="overview-card">
+                    <div class="overview-icon purple-light">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div>
+                        <span>المتوسط العام للدرجات</span>
+                        <h3 id="overallAverage">—</h3>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon green-light">
+                        <i class="bi bi-calendar2-check-fill"></i>
+                    </div>
+                    <div>
+                        <span>متوسط نسبة الحضور</span>
+                        <h3 id="overallAttendance">—</h3>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Add Student -->
+            <section class="content-card" id="addStudent">
+
+                <div class="section-heading">
+                    <div class="heading-icon">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <div>
+                        <h3>إضافة طالب جديد</h3>
+                        <p>أدخلي بيانات الطالب ودرجاته لتسجيله في النظام</p>
+                    </div>
+                </div>
+
+                <div id="errorBox" class="alert-box error-box d-none" role="alert">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span id="errorMessage"></span>
+                </div>
+
+                <div id="successBox" class="alert-box success-box d-none" role="status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span id="successMessage"></span>
+                </div>
+
+                <form id="studentForm" novalidate>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="studentName">اسم الطالب</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-person"></i>
+                                <input type="text" id="studentName" class="form-control"
+                                    placeholder="اكتبي اسم الطالب بالكامل">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="grade1">درجة المادة الأولى</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-journal-text"></i>
+                                <input type="number" id="grade1" class="form-control" placeholder="من 0 إلى 100" min="0"
+                                    max="100" step="any">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="grade2">درجة المادة الثانية</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-journal-text"></i>
+                                <input type="number" id="grade2" class="form-control" placeholder="من 0 إلى 100" min="0"
+                                    max="100" step="any">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="grade3">درجة المادة الثالثة</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-journal-text"></i>
+                                <input type="number" id="grade3" class="form-control" placeholder="من 0 إلى 100" min="0"
+                                    max="100" step="any">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendance">نسبة الحضور %</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-calendar-check"></i>
+                                <input type="number" id="attendance" class="form-control" placeholder="من 0 إلى 100"
+                                    min="0" max="100" step="any">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="bi bi-plus-circle-fill"></i>
+                            إضافة الطالب
+                        </button>
+
+                        <button type="reset" class="btn-reset">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            إعادة تعيين
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Students Table -->
+            <section class="content-card" id="studentsSection">
+
+                <div class="section-heading students-heading">
+                    <div class="heading-icon green-heading">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div>
+                        <h3>قائمة الطلاب</h3>
+                        <p>عرض بيانات الطلاب ودرجاتهم النهائية</p>
+                    </div>
+                    <span class="students-count" id="studentsCount">0 طالب</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table students-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الطالب</th>
+                                <th>المادة الأولى</th>
+                                <th>المادة الثانية</th>
+                                <th>المادة الثالثة</th>
+                                <th>الحضور</th>
+                                <th>المتوسط</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    <i class="bi bi-inbox"></i>
+                                    <p>لا يوجد طلاب حتى الآن</p>
+                                    <span>ابدئي بإضافة أول طالب إلى النظام</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Mercy Committee -->
+            <section class="committee-card" id="committeeSection">
+
+                <div class="committee-content">
+                    <div class="committee-icon">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+
+                    <div>
+                        <span class="committee-label">معالجة النتائج</span>
+                        <h3>لجنة الرأفة</h3>
+                        <p>
+                            يتم تحديد الطلاب الذين يتراوح متوسط درجاتهم بين 40 و49،
+                            وإضافة خمس درجات رأفة إلى متوسط كل طالب منهم.
+                        </p>
+                    </div>
+                </div>
+
+                <button id="runCommitteeBtn" class="btn-committee">
+                    <i class="bi bi-stars"></i>
+                    تفعيل لجنة الرأفة
+                </button>
+
+            </section>
+
+            <!-- Final Report -->
+            <section class="content-card report-card">
+
+                <div class="section-heading">
+                    <div class="heading-icon orange-heading">
+                        <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                    </div>
+                    <div>
+                        <h3>التقرير النهائي</h3>
+                        <p>ملخص نتائج لجنة الرأفة والطلاب المتعثرين</p>
+                    </div>
+                </div>
+
+                <div id="reportBox" class="report-content">
+                    <div class="report-empty">
+                        <i class="bi bi-clipboard-data"></i>
+                        <h4>لا يوجد تقرير حتى الآن</h4>
+                        <p>اضغطي على زر تفعيل لجنة الرأفة لعرض التقرير النهائي</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                <span>EduManage © 2026</span>
+                <span>نظام إدارة نتائج الطلاب</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
